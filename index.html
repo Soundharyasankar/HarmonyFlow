@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>HarmonyFlow | Modern Music Player</title>
+    <link rel="stylesheet" href="./style.css?v=1">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- HEADER SECTION -->
+        <header class="main-header">
+            <div class="logo-area">
+                <h1 class="app-title"><i class="fas fa-headphones"></i> HarmonyFlow</h1>
+                <span class="tagline">Interactive Music Player</span>
+            </div>
+            <div class="controls-bar">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search by song title..." class="search-input">
+                </div>
+                <div class="filter-group">
+                    <select id="genreFilter" class="filter-select">
+                        <option value="all">All Genres</option>
+                        <option value="Pop">Pop</option>
+                        <option value="Rock">Rock</option>
+                        <option value="Jazz">Jazz</option>
+                        <option value="Electronic">Electronic</option>
+                        <option value="Hip Hop">Hip Hop</option>
+                        <option value="R&B">R&B</option>
+                        <option value="Indie">Indie</option>
+                    </select>
+                    <select id="artistFilter" class="filter-select">
+                        <option value="all">All Artists</option>
+                    </select>
+                    <select id="sortSelect" class="filter-select sort-select">
+                        <option value="title">Sort by Title</option>
+                        <option value="artist">Sort by Artist</option>
+                        <option value="playCount">Sort by Play Count</option>
+                        <option value="duration">Sort by Duration</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN DASHBOARD -->
+        <div class="dashboard">
+            <!-- PLAYLIST GRID SECTION -->
+            <section class="playlist-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-music"></i> Playlist</h2>
+                    <span id="songCountBadge" class="count-badge">Loading...</span>
+                </div>
+                <div id="playlistGrid" class="playlist-grid">
+                    <div class="loading-spinner">
+                        <i class="fas fa-circle-notch fa-spin"></i>
+                        <p>Loading amazing tracks...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT SIDEBAR -->
+            <aside class="sidebar">
+                <div class="now-playing-card">
+                    <div class="now-playing-header">
+                        <h3><i class="fas fa-play-circle"></i> Now Playing</h3>
+                        <button id="stopButton" class="icon-btn" title="Stop playback">
+                            <i class="fas fa-stop"></i>
+                        </button>
+                    </div>
+                    <div id="nowPlayingContent" class="now-playing-content">
+                        <div class="empty-now">
+                            <i class="fas fa-music"></i>
+                            <p>No song selected</p>
+                            <small>Click ▶ on any track</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recently-played-card">
+                    <h3><i class="fas fa-history"></i> Recently Played</h3>
+                    <ul id="recentlyPlayedList" class="recent-list">
+                        <li class="empty-recent">— No recent tracks —</li>
+                    </ul>
+                </div>
+
+                <!-- AUDIO PLAYER -->
+                <audio id="audioPlayer" class="hidden-audio"></audio>
+            </aside>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
